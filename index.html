@@ -266,8 +266,9 @@
     .kpi{padding:14px}
     .kpi .k-big{font-size:26px}
     .tools .status{width:100%;order:-1}
-    .tabbar .seg{flex:1}
-    .tabbar .seg button{flex:1}
+    .tabbar .seg{flex:1 1 100%}
+    .tabbar .seg button{flex:1;white-space:nowrap;padding:9px 6px}
+    .tabbar .tools{width:100%}
   }
   /* ---------- app shell (installed app) ---------- */
   html{-webkit-text-size-adjust:100%}
@@ -335,6 +336,107 @@
     header .sub{display:none}
   }
 
+
+  /* ---------- calendar ---------- */
+  .dday{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:2px}
+  .dday::-webkit-scrollbar{display:none}
+  .dchip{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;font-size:13px;box-shadow:var(--shadow);max-width:240px}
+  .dchip .dname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4b5157}
+  .dchip .dnum{font-variant-numeric:tabular-nums;color:var(--core);white-space:nowrap}
+  .dchip .dnum.today{color:#e03131}
+  .cal-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .cal-nav{display:flex;align-items:center;gap:8px}
+  .cal-month{font-size:24px;font-weight:800;letter-spacing:-.02em;min-width:104px;text-align:center;font-variant-numeric:tabular-nums}
+  .cal-tools{display:flex;gap:6px}
+  .cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}
+  .cal-main{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+  .cal-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .cwd{text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);padding:9px 0}
+  .cwd.sun{color:#e03131} .cwd.sat{color:#1c7ed6}
+  .cweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-height:118px;border-bottom:1px solid var(--line);position:relative;row-gap:2px}
+  .cweek:last-child{border-bottom:0}
+  .cday{grid-row:1 / -1;border-right:1px solid #efefeb;cursor:pointer;min-width:0;transition:background .15s}
+  .cday:nth-child(7){border-right:0}
+  .cday:hover{background:#fafaf8}
+  .cday.sel{background:var(--accent-soft)}
+  .cday.out .ctop{opacity:.38}
+  .ctop{display:flex;align-items:center;gap:5px;padding:6px 7px 0;min-width:0}
+  .cnum{font-size:13px;font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;flex:none;font-variant-numeric:tabular-nums}
+  .cday.red .cnum,.cday.red .chol{color:#e03131}
+  .cday.blue .cnum{color:#1c7ed6}
+  .cday.today .cnum{background:var(--core);color:#fff}
+  .chol{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .cbar{position:relative;z-index:1;margin:0 3px;border:0;border-radius:6px;font-size:11.5px;line-height:21px;height:21px;padding:0 6px;color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;min-width:0;font-weight:600}
+  .cbar.task{border:1.5px solid;line-height:18px;background:#fff}
+  .cbar.done{opacity:.5;text-decoration:line-through}
+  .cbar.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+  .cbar.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+  .cbar:hover{filter:brightness(.95)}
+  .cmore{z-index:1;font-size:11px;color:var(--muted);padding:0 8px;line-height:18px;pointer-events:none}
+  .cal-side{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;position:sticky;top:12px}
+  .cs-head{margin-bottom:12px}
+  .cs-date{font-size:17px;font-weight:700}
+  .cs-hol{font-size:12.5px;color:#e03131;margin-top:2px}
+  .cs-sec{margin-bottom:14px}
+  .cs-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.03em}
+  .cs-add{border:0;background:none;color:var(--accent);font-size:12.5px;font-weight:600;padding:2px 4px}
+  .cs-empty{font-size:12.5px;color:var(--ph);padding:6px 0}
+  .cs-row{display:flex;gap:9px;align-items:flex-start;padding:8px 6px;border-radius:10px}
+  .cs-row:hover{background:var(--soft)}
+  .cs-row.done .cs-name{text-decoration:line-through;color:var(--done-text)}
+  .cs-bar{flex:none;width:4px;align-self:stretch;border-radius:4px;min-height:32px}
+  .cs-body{flex:1;min-width:0;border:0;background:none;text-align:left;padding:0;display:flex;flex-direction:column;gap:2px}
+  .cs-name{font-size:14px;font-weight:600;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+  .cs-meta{font-size:12px;color:var(--muted)}
+  .cs-row .ck{margin-top:1px}
+  .cs-goal{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:11px;padding:10px 12px;font-size:13px;color:#4b5157}
+  .cs-goal b{color:var(--accent);font-weight:700}
+  /* event editor */
+  .kseg{display:flex;width:100%;margin-bottom:14px}
+  .kseg button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px}
+  .kseg button small{font-size:11px;font-weight:500;color:var(--muted)}
+  .tinput{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;outline:none;background:#fff}
+  .tinput:focus{border-color:var(--accent)}
+  .row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .row2 input[type=date],.row2 input[type=time],.field > select,.until input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:14px}
+  .row2 .sep{color:var(--muted);font-size:13px}
+  .until{margin-top:10px}
+  .chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#4b5157;margin-top:8px;cursor:pointer}
+  .chk.big{font-size:14px;font-weight:600;margin:0 0 14px}
+  .row2 .chk{margin-top:0}
+  .catpick{display:flex;flex-wrap:wrap;gap:6px}
+  .catchip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font-size:13px}
+  .catchip.on{font-weight:700}
+  .catchip.add{border-style:dashed;color:var(--muted)}
+  .swatches{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0;position:relative;cursor:pointer}
+  .sw.on{box-shadow:0 0 0 2px var(--text)}
+  .sw.auto{width:auto;border-radius:99px;padding:0 10px;font-size:12px;background:#fff;color:#4b5157}
+  .sw.custom{background:conic-gradient(#e03131,#fab005,#2f9e44,#1c7ed6,#7950f2,#e03131);overflow:hidden;display:inline-block}
+  .sw.custom input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+  .catrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .catrow .tinput{flex:1;padding:8px 10px;font-size:14px}
+  .catcount{font-size:12px;color:var(--muted);white-space:nowrap}
+  .field .hint{margin:0}
+  @media (max-width:900px){
+    .cal-wrap{grid-template-columns:1fr}
+    .cal-side{position:static}
+  }
+  @media (max-width:640px){
+    .cal-month{font-size:20px;min-width:84px}
+    .cal-bar{gap:8px}
+    .cal-tools{width:100%}
+    .cal-tools .btn{flex:1;padding:9px}
+    .cweek{min-height:64px;row-gap:2px}
+    .ctop{padding:4px 2px 0;justify-content:center}
+    .chol{display:none}
+    .cnum{font-size:12.5px;width:24px;height:24px}
+    .cbar{font-size:0;height:6px;line-height:6px;padding:0;margin:0 2px;border-radius:3px}
+    .cbar.task{height:6px;border-width:1.5px;background:#fff !important}
+    .cbar.cl{margin-left:0} .cbar.cr{margin-right:0}
+    .cmore{font-size:9.5px;line-height:10px;padding:0;text-align:center}
+    .tinput,.row2 input,.field > select,.until input{font-size:16px}
+  }
 </style>
 </head>
 <body>
@@ -360,6 +462,7 @@
   <div class="tabbar">
     <div class="seg" role="tablist">
       <button type="button" id="tabPlan" role="tab">계획</button>
+      <button type="button" id="tabCal" role="tab">캘린더</button>
       <button type="button" id="tabDash" role="tab">달성률</button>
     </div>
     <div class="tools">
@@ -369,7 +472,7 @@
     </div>
   </div>
 
-  <div class="plan-bar">
+  <div class="plan-bar" id="planBar">
     <div class="fchips" id="filterChips"></div>
     <div class="datenav">
       <button type="button" class="navbtn" id="dPrev" aria-label="이전 날">‹</button>
@@ -380,8 +483,32 @@
   </div>
 
   <section id="planView">
+    <div class="dday" id="ddayPlan" hidden></div>
     <div class="seg lvseg" id="lvSeg"></div>
     <div class="cols" id="cols"></div>
+  </section>
+
+  <section id="calView" hidden>
+    <div class="cal-bar">
+      <div class="cal-nav">
+        <button type="button" class="navbtn" id="calPrev" aria-label="이전 달">‹</button>
+        <div class="cal-month" id="calMonth"></div>
+        <button type="button" class="navbtn" id="calNext" aria-label="다음 달">›</button>
+        <button type="button" class="btn" id="calToday">오늘</button>
+      </div>
+      <div class="cal-tools">
+        <button type="button" class="btn" id="calCats">분류 관리</button>
+        <button type="button" class="btn primary" id="calAdd">+ 새 일정</button>
+      </div>
+    </div>
+    <div class="dday" id="ddayCal" hidden></div>
+    <div class="cal-wrap">
+      <div class="cal-main">
+        <div class="cal-head" id="calHead"></div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <aside class="cal-side" id="calSide" aria-label="선택한 날의 일정"></aside>
+    </div>
   </section>
 
   <section id="dashView" hidden>
