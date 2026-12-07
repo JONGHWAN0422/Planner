@@ -1,9 +1,9 @@
 // Offline support: the app shell is cached so the app opens without a connection.
 // Data itself is cached by Firestore and syncs when the connection returns.
-const CACHE = 'goal-planner-v1';
+const CACHE = 'goal-planner-v3';
 const SHELL = [
   './', './index.html', './app.js', './firebase-backend.js', './firebase-config.js',
-  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+  './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {
