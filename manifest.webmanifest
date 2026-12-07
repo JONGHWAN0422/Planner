@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "목표 플래너",
+  "short_name": "목표 플래너",
+  "description": "최종 목적 → 핵심 영역 → 연·월·주·일 목표와 달성률",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f4f1",
+  "theme_color": "#253447",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
