@@ -427,14 +427,14 @@
     .cal-bar{gap:8px}
     .cal-tools{width:100%}
     .cal-tools .btn{flex:1;padding:9px}
-    .cweek{min-height:64px;row-gap:2px}
+    .cweek{min-height:92px;row-gap:2px}
     .ctop{padding:4px 2px 0;justify-content:center}
     .chol{display:none}
     .cnum{font-size:12.5px;width:24px;height:24px}
-    .cbar{font-size:0;height:6px;line-height:6px;padding:0;margin:0 2px;border-radius:3px}
-    .cbar.task{height:6px;border-width:1.5px;background:#fff !important}
+    .cbar{font-size:10px;height:15px;line-height:15px;padding:0 3px;margin:0 1px;border-radius:4px;letter-spacing:-.03em;text-overflow:clip}
+    .cbar.task{line-height:12px;border-width:1.5px;padding:0 2px}
     .cbar.cl{margin-left:0} .cbar.cr{margin-right:0}
-    .cmore{font-size:9.5px;line-height:10px;padding:0;text-align:center}
+    .cmore{font-size:9.5px;line-height:12px;padding:0 3px;text-align:left}
     .tinput,.row2 input,.field > select,.until input{font-size:16px}
   }
 </style>
@@ -550,6 +550,6 @@
 <div class="center-view" id="loadingView"><div class="spinner" aria-hidden="true"></div><div>불러오는 중…</div></div>
 <div class="center-view" id="setupView" hidden><div class="auth-card"><h1>설정이 필요합니다</h1><p class="sub" id="setupMsg">Firebase 연결 정보(firebase-config.js)가 아직 입력되지 않았습니다.</p></div></div>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>

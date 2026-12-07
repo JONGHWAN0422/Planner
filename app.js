@@ -1178,7 +1178,7 @@
         b.style.gridRow = (lane + 2) + '';
         if (e.kind === 'task'){ b.style.borderColor = col; b.style.color = col; b.style.background = col + '14'; }
         else b.style.background = col;
-        var label = (e.kind === 'task' ? (done ? '✓ ' : '☐ ') : '') + (e.time && sg.n === 1 ? e.time + ' ' : '') + (e.title || '(제목 없음)');
+        var label = (e.kind === 'task' ? (done ? '✓' : '☐') + (mobile ? '' : ' ') : '') + (e.time && sg.n === 1 && !mobile ? e.time + ' ' : '') + (e.title || '(제목 없음)');
         b.textContent = label;
         b.title = label + (e.end ? ' · ' + mdText(e.start) + ' ~ ' + mdText(e.end) : '');
         b.addEventListener('click', function(ev){ ev.stopPropagation(); anchor = parseYmd(sg.ds); openEvent(e.id, sg.ds); });
@@ -1191,7 +1191,7 @@
         more.style.gridRow = (maxLanes + 2) + '';
         wk.appendChild(more);
       });
-      wk.style.gridTemplateRows = (mobile ? '26px ' : '30px ') + 'repeat(' + (maxLanes + 1) + ', ' + (mobile ? '7px' : '21px') + ') 1fr';
+      wk.style.gridTemplateRows = (mobile ? '26px ' : '30px ') + 'repeat(' + (maxLanes + 1) + ', ' + (mobile ? '15px' : '21px') + ') 1fr';
       grid.appendChild(wk);
     }
     renderDayPanel();
@@ -1618,6 +1618,11 @@
         }
         var data = normalize(raw);
         var isOld = raw && raw.v !== 2;
+        var hasNow = state.areas.length || state.items.length || state.events.length || state.core;
+        if (hasNow && !data.core && !data.areas.length && !data.items.length && !data.events.length){
+          alert('이 파일에는 불러올 내용이 없습니다. 지금 데이터는 그대로 둡니다.');
+          return;
+        }
         if (!confirm(isOld
           ? '이전 만다라트 백업입니다. 최종 목적과 핵심 영역 ' + data.areas.length + '개를 불러오고, 현재 내용은 덮어씁니다. 계속할까요?'
           : '백업 파일로 현재 내용을 덮어쓸까요?')) return;
@@ -1773,6 +1778,7 @@
       if (shown || !gotMeta || !gotItems || !gotEvents) return;
       shown = true;
       anchor = today();
+      ui.tab = 'cal';
       showOnly('app');
       if (!state.areas.length) ui.showStruct = true;
       render(); applyStruct(); refreshStatus();
@@ -1792,10 +1798,10 @@
   function boot(){
     var params = new URLSearchParams(location.search);
     var load = params.has('mock')
-      ? import('./mock-backend.js').then(function(m){ return m.create(params.get('mock')); })
-      : import('./firebase-config.js').then(function(c){
+      ? import('./mock-backend.js?v=6').then(function(m){ return m.create(params.get('mock')); })
+      : import('./firebase-config.js?v=6').then(function(c){
           if (!c.firebaseConfig || !c.firebaseConfig.apiKey){ showOnly('setupView'); return null; }
-          return import('./firebase-backend.js').then(function(m){ return m.create(c.firebaseConfig); });
+          return import('./firebase-backend.js?v=6').then(function(m){ return m.create(c.firebaseConfig); });
         });
     load.then(function(b){
       if (!b) return;
